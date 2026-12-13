@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-11-18T11:40:35.420Z",
+  "builtAt": "2026-12-13T16:15:05.757Z",
   "subjects": [
     {
       "id": "rs",
@@ -40,17 +40,17 @@
       "colour": "#4f8cff",
       "icon": "💻",
       "priority": 2,
-      "specPointCount": 106,
+      "specPointCount": 109,
       "coverage": {
-        "specPoints": 106,
-        "withNotes": 22,
-        "withFlashcards": 106,
-        "withQuestions": 71,
+        "specPoints": 109,
+        "withNotes": 33,
+        "withFlashcards": 109,
+        "withQuestions": 80,
         "topics": 26,
-        "topicsWithNotes": 5,
-        "flashcards": 207,
-        "questions": 99,
-        "totalMarks": 254
+        "topicsWithNotes": 7,
+        "flashcards": 273,
+        "questions": 154,
+        "totalMarks": 385
       }
     }
   ]

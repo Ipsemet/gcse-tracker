@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS revision quiz: 25 questions</title>
+<style>
+:root{--bg:#fff;--fg:#1a1d27;--mut:#5a6275;--line:#d9dde7;--acc:#2f5fd0;--card:#f7f8fb;--ok:#1b8a4b;--bad:#c0392b;--code:#f1f3f8}
+@media (prefers-color-scheme:dark){:root{--bg:#12151f;--fg:#e6e9f2;--mut:#9aa3b8;--line:#2b3144;--acc:#7da2ff;--card:#171b29;--ok:#4cc27f;--bad:#ff7b6b;--code:#1b2033}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:680px;margin:0 auto;padding:24px 18px 70px}
+h1{font-size:26px;margin:.2em 0}
+.sub{color:var(--mut);margin:0 0 18px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0}
+.q h2{font-size:16px;margin:0 0 6px;color:var(--acc)}
+.q p{margin:.3em 0}
+code{background:var(--code);padding:.1em .35em;border-radius:4px;font:.92em ui-monospace,Menlo,monospace}
+input[type=text]{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);width:220px;max-width:100%}
+label{display:block;padding:7px 10px;margin:5px 0;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+label:hover{border-color:var(--acc)}
+button{font:inherit;font-weight:600;padding:10px 18px;border-radius:10px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+.fb{margin-top:8px;font-size:15px;display:none}
+.ok{color:var(--ok)} .bad{color:var(--bad)}
+.score{font-size:22px;font-weight:700;margin:18px 0 6px}
+</style>
+</head>
+<body>
+<main>
+<h1>CS revision quiz</h1>
+<p class="sub">25 questions, 25 marks, no calculator. Answer all of them, then press Mark it.</p>
+<div id="quiz"></div>
+<button id="mark">Mark it</button>
+<div id="result"></div>
+</main>
+<script>
+const Q = [
+ // --- Number conversions ---
+ {t:'Convert the binary number <code>10100110</code> to denary.', a:['166'], why:'128 + 32 + 4 + 2 = 166.'},
+ {t:'Convert the denary number <code>45</code> to <strong>8-bit</strong> binary.', a:['00101101'], why:'32 + 8 + 4 + 1 = 45, so 101101. Pad the LEFT with zeros to make 8 bits: 00101101.'},
+ {t:'Convert the hexadecimal number <code>2F</code> to denary.', a:['47'], why:'2 × 16 = 32, F = 15, so 32 + 15 = 47.'},
+ {t:'Write <code>11010</code> as an 8-bit binary number.', a:['00011010'], why:'Pad zeros on the LEFT: 00011010. Padding on the right would change the value.'},
+ {t:'Convert the denary number <code>200</code> to a 2-digit hexadecimal number.', a:['c8'], why:'200 ÷ 16 = 12 remainder 8. 12 is C, so C8.'},
+ {t:'Convert the binary number <code>10111100</code> to hexadecimal.', a:['bc'], why:'Split into nibbles: 1011 = B and 1100 = C, so BC.'},
+ {t:'Convert the hexadecimal number <code>7E</code> to 8-bit binary.', a:['01111110'], why:'7 = 0111 and E = 1110, so 01111110.'},
+ // --- Binary arithmetic ---
+ {t:'Add the 8-bit numbers <code>00100101</code> and <code>00011010</code>. Give the binary answer.', a:['00111111'], why:'37 + 26 = 63 = 00111111.'},
+ {t:'Two 8-bit numbers, 11000000 and 01000000, are added. The answer needs 9 bits. What is this called?', o:['Syntax error','Casting','Overflow error','Binary shift'], c:2, why:'Overflow: the result needs more bits than are available, so the carry from the most significant bit is lost.'},
+ {t:'Shift <code>00000110</code> left by 3 places. Give the 8-bit binary answer.', a:['00110000'], why:'Each left shift doubles it: 6 × 8 = 48 = 00110000.'},
+ {t:'Shift <code>00101000</code> right by 2 places. Give the 8-bit binary answer.', a:['00001010'], why:'A right shift by 2 divides by 4: 40 ÷ 4 = 10 = 00001010.'},
+ // --- Units and file sizes ---
+ {t:'Convert 4 MB to kilobytes (use 1 MB = 1,000 KB).', a:['4000','4,000'], why:'MB to KB is going to a smaller unit, so multiply: 4 × 1,000 = 4,000.'},
+ {t:'An image is 50 pixels wide and 40 pixels high with a colour depth of 8 bits. What is the file size in <strong>bytes</strong>?', a:['2000','2,000'], why:'50 × 40 × 8 = 16,000 bits. Divide by 8: 2,000 bytes.'},
+ {t:'A text file has 5,000 characters in 8-bit ASCII. What is the file size in <strong>kilobytes</strong>? (1 KB = 1,000 bytes)', a:['5'], why:'5,000 × 8 = 40,000 bits ÷ 8 = 5,000 bytes ÷ 1,000 = 5 KB.'},
+ {t:'A sound file lasts 5 seconds, with a sample rate of 2,000 Hz and a bit depth of 8. What is the file size in <strong>bytes</strong>?', a:['10000','10,000'], why:'2,000 × 5 × 8 = 80,000 bits. Divide by 8: 10,000 bytes.'},
+ {t:'Which change makes an image file LARGER and better quality?', o:['Lower resolution','Higher colour depth','Fewer pixels','Lossy compression'], c:1, why:'More bits per pixel means more colours and better quality, but a bigger file.'},
+ // --- Characters ---
+ {t:'How many different characters can be represented using 7 bits?', a:['128'], why:'2⁷ = 128.'},
+ {t:'Which character set uses more bits per character, so it can represent every language and emoji?', o:['Unicode','ASCII','Binary','Hexadecimal'], c:0, why:'Unicode. The cost is larger files for the same text.'},
+ // --- Programming ---
+ {t:'Which Python line works out 3 to the power of 2?', o:['3 ^ 2','3 % 2','3 // 2','3 ** 2'], c:3, why:'In Python the power operator is **. ^ is the OCR exam-paper notation, not Python.'},
+ {t:'What is the value of <code>17 MOD 5</code>?', a:['2'], why:'5 goes into 17 three times (15), leaving 2. MOD gives the remainder.'},
+ {t:'What is the value of <code>29 DIV 6</code>?', a:['4'], why:'6 goes into 29 four times (24). DIV gives the whole-number part.'},
+ {t:'What does this print? <code>print("6" + "2")</code>', a:['62'], why:'Both are strings, so + joins them: 62. It does not add them.'},
+ {t:'What does <code>print(int(8.9))</code> output?', o:['9','8.9','8.0','8'], c:3, why:'int() chops off the decimal part. It does not round.'},
+ {t:'Which numbers does <code>for i in range(1, 5):</code> give i?', o:['1, 2, 3, 4, 5','1, 2, 3, 4','0, 1, 2, 3, 4','2, 3, 4, 5'], c:1, why:'range stops BEFORE the end number, so 1, 2, 3, 4.'},
+ {t:'What is the best data type for a telephone number such as 07700 900123?', o:['Integer','String','Real','Boolean'], c:1, why:'String. You never do arithmetic on it, and an integer would lose the leading zero.'}
+];
+const quiz = document.getElementById('quiz');
+Q.forEach((q,i)=>{
+  const d = document.createElement('div'); d.className='q';
+  let h = '<h2>Question '+(i+1)+'  [1]</h2><p>'+q.t+'</p>';
+  if(q.o){ h += q.o.map((x,j)=>'<label><input type="radio" name="q'+i+'" value="'+j+'"> '+x+'</label>').join(''); }
+  else { h += '<input type="text" id="q'+i+'" autocomplete="off" autocapitalize="off" spellcheck="false">'; }
+  h += '<div class="fb" id="fb'+i+'"></div>';
+  d.innerHTML = h; quiz.appendChild(d);
+});
+document.getElementById('mark').onclick = ()=>{
+  let score = 0;
+  Q.forEach((q,i)=>{
+    let ok;
+    if(q.o){ const r = document.querySelector('input[name="q'+i+'"]:checked'); ok = r && Number(r.value)===q.c; }
+    else { const v = document.getElementById('q'+i).value.trim().replace(/\s+/g,'').toLowerCase(); ok = q.a.map(x=>x.replace(/\s+/g,'').toLowerCase()).includes(v); }
+    if(ok) score++;
+    const fb = document.getElementById('fb'+i); fb.style.display='block';
+    fb.innerHTML = (ok?'<strong class="ok">Correct.</strong> ':'<strong class="bad">Not quite.</strong> ')+q.why;
+  });
+  const msg = score>=22?'Strong. You are ready.':score>=18?'Good. Look again at the ones you missed.':'Go back over the cheat sheet, then try again tomorrow morning.';
+  document.getElementById('result').innerHTML = '<div class="score">'+score+' / '+Q.length+'</div><p>'+msg+'</p>';
+  window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
+};
+</script>
+</body>
+</html>
