@@ -52,6 +52,56 @@ export default function SubjectView() {
         </div>
       </div>
 
+      {subject.id === 'cs' ? (
+        <Card style={{ borderLeft: '3px solid var(--accent)' }}>
+          <div className="card-head">
+            <h3>Tomorrow&rsquo;s test: do this tonight</h3>
+            <div className="spacer" />
+            <Pill>Tonight</Pill>
+          </div>
+          <p className="small muted" style={{ margin: '0 0 12px' }}>
+            The test covers four topics. Work through them in this order, about two hours in all.
+          </p>
+          <ol className="small" style={{ margin: 0, paddingLeft: 20, display: 'grid', gap: 10 }}>
+            <li>
+              <strong>Read the notes and run the flashcards</strong> for each tested topic:
+              <ul style={{ margin: '6px 0 0', paddingLeft: 18, display: 'grid', gap: 4 }}>
+                {[
+                  ['j277.1.2.3', '1.2.3 Units'],
+                  ['j277.1.2.4', '1.2.4 Data storage (binary, hex, characters, images, sound)'],
+                  ['j277.2.2.1', '2.2.1 Programming fundamentals'],
+                  ['j277.2.2.2', '2.2.2 Data types'],
+                ].map(([id, label]) => (
+                  <li key={id}>
+                    {label} &middot;{' '}
+                    <Link to={`/subject/${subject.id}/topic/${id}`}>Notes</Link> &middot;{' '}
+                    <Link to={`/subject/${subject.id}/cards/${id}`}>Flashcards</Link>
+                  </li>
+                ))}
+              </ul>
+            </li>
+            <li>
+              <a href={`${import.meta.env.BASE_URL}revision/cs-test-pack.html`} target="_blank" rel="noreferrer">
+                <strong>Test pack</strong>
+              </a>
+              : cheat sheet, then exercises 1 to 4 on paper.
+            </li>
+            <li>
+              <a href={`${import.meta.env.BASE_URL}revision/cs-revision-quiz.html`} target="_blank" rel="noreferrer">
+                <strong>25-question quiz</strong>
+              </a>
+              : a quick check before the timed test.
+            </li>
+            <li>
+              <a href={`${import.meta.env.BASE_URL}revision/cs-test-pack.html#timed-test`} target="_blank" rel="noreferrer">
+                <strong>Timed test</strong>
+              </a>
+              : 36 marks, 40 minutes, no calculator. Mark it last.
+            </li>
+          </ol>
+        </Card>
+      ) : null}
+
       <RevisingFor subjectId={subject.id} />
 
       {subject.confidence !== 'confirmed' && subject.confidenceNote ? (

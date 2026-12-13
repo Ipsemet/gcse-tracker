@@ -34,6 +34,8 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+        // The standalone revision pages are real files, not app routes.
+        navigateFallbackDenylist: [/\/revision\//],
         // Content JSON is cached at runtime so it can be refreshed without a rebuild.
         runtimeCaching: [
           {
