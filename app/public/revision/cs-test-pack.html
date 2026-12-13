@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computer Science test pack: data representation and programming basics</title>
+<style>
+:root{--bg:#fff;--fg:#1a1d27;--mut:#5a6275;--line:#d9dde7;--acc:#2f5fd0;--code:#f1f3f8;--card:#f7f8fb}
+@media (prefers-color-scheme:dark){:root{--bg:#12151f;--fg:#e6e9f2;--mut:#9aa3b8;--line:#2b3144;--acc:#7da2ff;--code:#1b2033;--card:#171b29}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:780px;margin:0 auto;padding:28px 20px 80px}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 20px;font-size:14px;display:flex;gap:16px;flex-wrap:wrap;z-index:5}
+nav a{color:var(--acc);text-decoration:none}
+h1{font-size:28px;line-height:1.2;margin:.2em 0 .6em}
+h2{font-size:22px;margin:2em 0 .5em;padding-top:.6em;border-top:1px solid var(--line)}
+h3{font-size:18px;margin:1.5em 0 .4em;color:var(--acc)}
+p{margin:.6em 0} ol,ul{padding-left:1.4em} li{margin:.35em 0}
+code{background:var(--code);padding:.1em .35em;border-radius:4px;font:.9em ui-monospace,SFMono-Regular,Menlo,monospace}
+pre{background:var(--code);padding:12px 14px;border-radius:8px;overflow:auto;margin:.6em 0} pre code{background:none;padding:0}
+details.answers{margin:1.2em 0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+details.answers>summary{cursor:pointer;padding:12px 16px;font-weight:600;color:var(--acc)}
+details.answers>div{padding:0 16px 12px}
+.tip{background:var(--card);border-left:4px solid var(--acc);padding:10px 14px;border-radius:6px;font-size:15px;color:var(--mut)}
+@media print{nav,.tip{display:none} details.answers{display:block} details.answers>summary{display:none} body{font-size:12pt} h2{break-before:auto} pre,li{break-inside:avoid}}
+</style>
+</head>
+<body>
+<nav><a href="../">Back to the app</a><a href="#one-page-cheat-sheet">Cheat sheet</a><a href="#exercises">Exercises</a><a href="#timed-test">Timed test</a></nav>
+<main>
+<p class="tip">Try each question on paper first. Answers and the mark scheme are folded away under each section &ndash; click to open them when you have finished.</p>
+<h1>Computer Science test pack: data representation and programming basics</h1>
+<p>OCR J277. Covers 1.2.3 Units, 1.2.4 Data storage (numbers, characters, images, sound), 2.2.1 Programming fundamentals and 2.2.2 Data types.</p>
+<p>Full notes, flashcards and questions for all of this are in the app (Learn, Recall, Test). This pack is the paper version: a one-page cheat sheet, exercises, and a timed test with answers at the back.</p>
+<h2 id="one-page-cheat-sheet">One-page cheat sheet</h2>
+<p><strong>Units:</strong> bit, nibble (4 bits), byte (8 bits), KB, MB, GB, TB, PB. Each step up is ×1,000 (1,024 is also accepted; say which you used).</p>
+<p><strong>8-bit place values:</strong> 128 64 32 16 8 4 2 1. Range: denary 0–255, binary 00000000–11111111, hex 00–FF.</p>
+<p><strong>Hex table:</strong> 0=0000 1=0001 2=0010 3=0011 4=0100 5=0101 6=0110 7=0111 8=1000 9=1001 A=1010 B=1011 C=1100 D=1101 E=1110 F=1111</p>
+<p><strong>Fewer than 8 bits:</strong> pad zeros on the LEFT. 11010 = 00011010.</p>
+<p><strong>Binary addition:</strong> 0+0=0, 0+1=1, 1+1=0 carry 1, 1+1+1=1 carry 1. <strong>Overflow</strong> = the result needs more bits than are available, so the carry from the most significant bit is lost.</p>
+<p><strong>Shifts:</strong> left by n multiplies by 2ⁿ, right by n divides by 2ⁿ. Bits pushed off the end are lost (a 1 lost on a left shift gives a wrong answer; a right shift loses precision).</p>
+<p><strong>MSB</strong> = leftmost bit (biggest value). <strong>LSB</strong> = rightmost bit (worth 1).</p>
+<p><strong>Characters:</strong> n bits give 2ⁿ characters. The exam uses 8-bit ASCII. Codes are in order (if A is 65, B is 66). Unicode = more bits, many more characters, bigger files.</p>
+<p><strong>Images:</strong> pixels, each with a colour code. Metadata = height, width, colour depth. More colour depth or more resolution = better quality AND bigger file.</p>
+<p><strong>Sound:</strong> sampled at regular intervals. Sample rate (Hz), duration (s), bit depth. Higher sample rate or bit depth = better quality AND bigger file.</p>
+<p><strong>File size formulas (answer in BITS, then ÷8 for bytes, ÷1,000 per step up):</strong></p>
+<ul>
+<li>Text: bits per character × number of characters</li>
+<li>Image: colour depth × height × width</li>
+<li>Sound: sample rate × duration (s) × bit depth</li>
+</ul>
+<p><strong>Operators (exam / Python):</strong> MOD / %, DIV / //, ^ / ** (in Python ^ is NOT power).<br><strong>Comparison:</strong> == != &lt; &lt;= &gt; &gt;=. <code>=</code> assigns, <code>==</code> compares.<br><strong>Boolean:</strong> AND (both), OR (at least one), NOT (flips). Between 1 and 100 uses AND. Outside the range uses OR.</p>
+<p><strong>Constructs:</strong> sequence, selection (if/elif/else), iteration. <code>for</code> = count-controlled. <code>while</code> and do-until = condition-controlled. <code>range(1, 6)</code> gives 1 to 5.</p>
+<p><strong>Data types:</strong> integer, real (float), Boolean, character, string. Phone number = string. <code>input()</code> always returns a string, so cast with <code>int()</code> or <code>float()</code>. <code>int(3.9)</code> is 3.</p>
+<h2 id="exercises">Exercises</h2>
+<p>Do these without a calculator, with the working shown. Answers are in the next section.</p>
+<h3>Exercise 1: number conversions</h3>
+<ol>
+<li value="1">Convert 10110101 to denary.</li>
+<li value="2">Convert 77 to 8-bit binary.</li>
+<li value="3">Convert hex C3 to denary.</li>
+<li value="4">Convert 142 to a 2-digit hex number.</li>
+<li value="5">Convert 01111010 to hex.</li>
+<li value="6">Convert hex F2 to binary.</li>
+<li value="7">Write 1011 as an 8-bit number.</li>
+<li value="8">Add 00010110 and 00011011.</li>
+<li value="9">Add 11110000 and 00010000. What goes wrong?</li>
+<li value="10">Shift 00000111 left by 4 places. Give the binary and the denary answer.</li>
+<li value="11">Shift 11010000 right by 3 places. Give the binary and the denary answer.</li>
+<li value="12">Shift 01101000 left by 2 places. Is the answer 104 × 4? Explain.</li>
+</ol>
+<h3>Exercise 2: file sizes</h3>
+<p>Give each answer in the unit asked for. Use 1 KB = 1,000 bytes.</p>
+<p>a. A text file has 12,000 characters in 8-bit ASCII. Size in KB?<br>b. An image is 200 × 100 pixels with a colour depth of 4 bits. Size in KB?<br>c. A sound file is 3 seconds long, sampled at 44,100 Hz with a bit depth of 16. Size in KB?<br>d. A 32 GB memory card holds 5 MB photos. How many whole photos fit? (1 GB = 1,000 MB)<br>e. How many different colours can a colour depth of 6 bits represent?</p>
+<h3>Exercise 3: trace the code</h3>
+<p>State the output of each. Python for the code, OCR notation for the expressions.</p>
+<ol>
+<li value="1"><code>25 MOD 7</code>   2. <code>25 DIV 7</code>   3. <code>2 ^ 6</code></li>
+<li value="4">Code:<pre><code>x = &quot;5&quot;
+y = 4
+print(int(x) + y)</code></pre></li>
+<li value="5">Code:<pre><code>print(&quot;5&quot; + &quot;4&quot;)</code></pre></li>
+<li value="6">Code:<pre><code>count = 0
+while count &lt; 3:
+    count = count + 1
+    print(count * count)</code></pre></li>
+<li value="7">Code:<pre><code>for i in range(3):
+    print(i)</code></pre></li>
+<li value="8">Code:<pre><code>temp = 18
+sunny = True
+if temp &gt;= 20 and sunny:
+    print(&quot;Shorts&quot;)
+elif temp &gt;= 15:
+    print(&quot;T-shirt&quot;)
+else:
+    print(&quot;Coat&quot;)</code></pre></li>
+</ol>
+<h3>Exercise 4: data types and conditions</h3>
+<ol>
+<li value="1">Choose the best data type for each: (a) the number of goals in a match (b) a player's height in metres, 1.82 (c) whether a player was substituted (d) a postcode (e) a grade letter.</li>
+<li value="2">A program says <code>age = input("Age? ")</code> then <code>print(age + 1)</code> and crashes. Explain why and write the fix.</li>
+<li value="3">Write a condition that is True when <code>mark</code> is between 40 and 60 inclusive.</li>
+<li value="4">Write a condition that is True when <code>mark</code> is below 40 or above 60.</li>
+<li value="5">Write a line of code that is True when the integer <code>n</code> is divisible by 5 exactly.</li>
+<li value="6">A student writes <code>print(2 ^ 3)</code> in Python hoping for 8. Explain why it does not work and write the corrected line.</li>
+<li value="7">Which line gives 5 to the power of 2 in Python: <code>5 ^ 2</code>, <code>5 ** 2</code>, <code>5 % 2</code> or <code>5 // 2</code>?</li>
+</ol>
+<details class="answers"><summary>Show: exercise answers</summary><div>
+<p><strong>Exercise 1</strong></p>
+<ol>
+<li value="1">181 (128 + 32 + 16 + 4 + 1)</li>
+<li value="2">01001101 (64 + 8 + 4 + 1)</li>
+<li value="3">195 (12 × 16 + 3)</li>
+<li value="4">8E (142 ÷ 16 = 8 remainder 14)</li>
+<li value="5">7A (0111 = 7, 1010 = A)</li>
+<li value="6">11110010</li>
+<li value="7">00001011</li>
+<li value="8">00110001 (22 + 27 = 49)</li>
+<li value="9">11110000 + 00010000 = 256, which needs 9 bits. Overflow: the carry is lost and 00000000 is stored.</li>
+<li value="10">01110000 = 112 (7 × 16)</li>
+<li value="11">00011010 = 26 (208 ÷ 8)</li>
+<li value="12">10100000 = 160. No: 104 × 4 = 416, which is more than 255. A 1 was shifted off the left end, so the result is wrong.</li>
+</ol>
+<p><strong>Exercise 2</strong><br>a. 12,000 × 8 = 96,000 bits ÷ 8 = 12,000 bytes = 12 KB<br>b. 200 × 100 × 4 = 80,000 bits ÷ 8 = 10,000 bytes = 10 KB<br>c. 44,100 × 3 × 16 = 2,116,800 bits ÷ 8 = 264,600 bytes = 264.6 KB<br>d. 32 GB = 32,000 MB. 32,000 ÷ 5 = 6,400 photos<br>e. 2⁶ = 64 colours</p>
+<p><strong>Exercise 3</strong></p>
+<ol>
+<li value="1">4  2. 3  3. 64  4. 9  5. 54 (two strings are joined)</li>
+<li value="6">1, then 4, then 9 (each on its own line)</li>
+<li value="7">0, 1, 2 (each on its own line)</li>
+<li value="8">T-shirt (first condition is False because temp is below 20; second is True)</li>
+</ol>
+<p><strong>Exercise 4</strong></p>
+<ol>
+<li value="1">(a) integer (b) real (c) Boolean (d) string (e) character</li>
+<li value="2"><code>input()</code> returns a string, and you cannot add an integer to a string. Fix: <code>age = int(input("Age? "))</code></li>
+<li value="3"><code>mark &gt;= 40 AND mark &lt;= 60</code></li>
+<li value="4"><code>mark &lt; 40 OR mark &gt; 60</code></li>
+<li value="5"><code>n MOD 5 == 0</code> (Python: <code>n % 5 == 0</code>)</li>
+<li value="6">In Python <code>^</code> is not the power operator. Corrected: <code>print(2 ** 3)</code>. (On the exam paper, OCR notation does use <code>^</code>.)</li>
+<li value="7"><code>5 ** 2</code></li>
+</ol>
+</div></details>
+<h2 id="timed-test">Timed test</h2>
+<p><strong>36 marks. 40 minutes. No calculator.</strong> Show all working.</p>
+<p><strong>1.</strong> (a) Convert the binary number 11000101 to denary. [1]<br>(b) Convert the denary number 250 to a 2-digit hexadecimal number. [2]</p>
+<p><strong>2.</strong> (a) Add the 8-bit binary numbers 01111000 and 00110110. [2]<br>(b) The numbers 11100000 and 00100000 are added in an 8-bit register. State what type of error occurs. [1]</p>
+<p><strong>3.</strong> (a) Shift 00010110 left by 2 places. Give the new binary number. [1]<br>(b) State the effect of this shift on the denary value. [1]<br>(c) Shift 00010110 right by 1 place. Give the new binary number. [1]</p>
+<p><strong>4.</strong> The character code for "K" is 01001011.<br>(a) Give the 8-bit character code for "N". [2]<br>(b) Calculate how many different characters can be represented using 7 bits. [1]<br>(c) State one way in which Unicode differs from ASCII. [1]</p>
+<p><strong>5.</strong> An image is 320 pixels wide and 200 pixels high, with a colour depth of 8 bits.<br>(a) Calculate the file size in kilobytes. Use 1 KB = 1,000 bytes. [3]<br>(b) The resolution of the image is doubled in both width and height. Describe the effect on the quality and the file size of the image. [1]</p>
+<p><strong>6.</strong> A sound recording lasts 15 seconds with a sample rate of 10,000 Hz and a bit depth of 8. Calculate the file size in kilobytes. [3]</p>
+<p><strong>7.</strong> Explain why a computer stores all data in binary. [2]</p>
+<p><strong>8.</strong> State the value of (a) <code>34 MOD 8</code> and (b) <code>34 DIV 8</code>. [2]</p>
+<p><strong>9.</strong> State the output of this program. [2]</p>
+<pre><code>total = 0
+for n in range(1, 6):
+    if n % 2 == 0:
+        total = total + n
+print(total)</code></pre>
+<p><strong>10.</strong> State the most suitable data type for each: (a) the number of goals scored in a match, (b) whether a player was substituted, (c) the average height of the team in metres. [3]</p>
+<p><strong>11.</strong> A program contains <code>score = input("Enter score: ")</code> followed by <code>bonus = score + 10</code>. The program crashes. Explain why and write a corrected first line. [3]</p>
+<p><strong>12.</strong> Write a program that asks the user to enter a whole number, then outputs "Even" if it is even and "Odd" if it is not. [4]</p>
+<details class="answers"><summary>Show: mark scheme</summary><div>
+<p><strong>1.</strong> (a) 197 [1]. (b) 250 ÷ 16 = 15 remainder 10 [1]; FA [1].</p>
+<p><strong>2.</strong> (a) Column addition [1]; 10101110 [1]. (b) Overflow [1].</p>
+<p><strong>3.</strong> (a) 01011000 [1]. (b) Multiplies by 4 [1]. (c) 00001011 [1].</p>
+<p><strong>4.</strong> (a) N is 3 after K [1]; 01001110 [1]. (b) 2⁷ = 128 [1]. (c) Any one: uses more bits per character / represents many more characters (all languages, emoji) / files are larger [1].</p>
+<p><strong>5.</strong> (a) 320 × 200 × 8 = 512,000 bits [1]; ÷ 8 = 64,000 bytes [1]; 64 KB [1]. (b) Better quality / more detail AND a larger file (four times as many pixels) [1].</p>
+<p><strong>6.</strong> 10,000 × 15 × 8 = 1,200,000 bits [1]; ÷ 8 = 150,000 bytes [1]; 150 KB [1].</p>
+<p><strong>7.</strong> Computers are made of circuits/switches that are on or off [1]; binary has two values (1 and 0) which match, so all other data must be converted into binary to be processed [1].</p>
+<p><strong>8.</strong> (a) 2 [1]. (b) 4 [1].</p>
+<p><strong>9.</strong> 6 [2]. (n takes 1 to 5; only 2 and 4 are even; 2 + 4 = 6.) One mark for 6, or one mark for showing 2 and 4 selected.</p>
+<p><strong>10.</strong> (a) Integer [1]. (b) Boolean [1]. (c) Real [1].</p>
+<p><strong>11.</strong> <code>input()</code> returns a string [1]; you cannot add an integer to a string [1]; <code>score = int(input("Enter score: "))</code> [1].</p>
+<p><strong>12.</strong> Input stored in a variable [1]; cast to an integer [1]; selection testing <code>n MOD 2 == 0</code> (or <code>% 2</code>) [1]; correct outputs in correct branches [1].<br>Model answer:</p>
+<pre><code>n = int(input(&quot;Enter a whole number: &quot;))
+if n % 2 == 0:
+    print(&quot;Even&quot;)
+else:
+    print(&quot;Odd&quot;)</code></pre>
+<p><strong>Grade guide (rough, for self-checking):</strong> 30+ strong, 24–29 secure, 18–23 revisit the calculations and traces, under 18 go back through the notes and cards first.</p>
+</div></details>
+</main>
+</body>
+</html>

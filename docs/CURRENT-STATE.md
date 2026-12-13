@@ -1,6 +1,6 @@
 # Current state
 
-**Updated:** 21 October 2026 — RS content authored for the November test.
+**Updated:** 13 December 2026 — CS test pack added (units, data representation, programming basics, data types).
 
 Harry is one week into Year 10. GCSEs are **summer 2028** (608 days). RS short course is examined
 in **summer 2027** if the 8061D record is right.
@@ -26,10 +26,10 @@ The platform is complete end to end and verified in a browser:
 
 ### Computer Science content authored
 
-- **106 / 106 spec points have flashcards** — 150 cards
-- **64 questions, 177 marks**, across every unit, mixed types, all with mark schemes
-- **3 / 26 topics have full teaching notes**: 1.1.1 Architecture of the CPU, 1.2.4 Data storage,
-  2.4.1 Boolean logic — including SVG diagrams and worked examples
+- **109 spec points** (three operator points added to 2.2.1 from the school's spec extract), 273 flashcards
+- **152 questions, 382 marks**, across every unit, mixed types, all with mark schemes
+- **7 / 26 topics have full teaching notes**: 1.1.1, 1.2.3, 1.2.4, 2.1.1, 2.2.1, 2.2.2, 2.4.1
+- Printable pack for the December test: `docs/revision/2026-12-13-cs-test-pack.md`
 
 ---
 

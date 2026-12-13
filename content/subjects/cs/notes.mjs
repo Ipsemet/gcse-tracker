@@ -413,6 +413,67 @@ export default [
         ],
       },
       {
+        id: 'more-conversions',
+        title: 'Ranges, hex conversions and the most significant bit',
+        points: ['1.2.4a'],
+        blocks: [
+          {
+            type: 'table',
+            headers: ['Base', 'Smallest 8-bit value', 'Largest 8-bit value'],
+            rows: [
+              ['Denary', '0', '255'],
+              ['Binary', '00000000', '11111111'],
+              ['Hexadecimal', '00', 'FF'],
+            ],
+          },
+          { type: 'prose', text: 'The OCR spec names these three ranges, so expect to be asked for them. 8 bits give 2⁸ = 256 different values, which is 0 to 255 because counting starts at zero.' },
+          {
+            type: 'list',
+            items: [
+              'Most significant bit (MSB) — the leftmost bit. It has the biggest place value (128 in an 8-bit number), so changing it changes the number the most.',
+              'Least significant bit (LSB) — the rightmost bit. It is worth 1, so changing it changes the number the least. If the LSB is 1 the number is odd.',
+            ],
+          },
+          {
+            type: 'worked-example',
+            question: 'Convert the hexadecimal number B7 to denary.',
+            steps: [
+              'The left digit is worth 16s, the right digit is worth 1s.',
+              'B = 11, so 11 × 16 = 176.',
+              '7 × 1 = 7.',
+              '176 + 7 = 183.',
+            ],
+            answer: '183',
+          },
+          {
+            type: 'worked-example',
+            question: 'Convert the denary number 217 to a 2-digit hexadecimal number.',
+            steps: [
+              'Divide by 16: 217 ÷ 16 = 13 remainder 9.',
+              '13 is D in hex. The remainder is 9.',
+              'Left digit first, then the remainder.',
+              'Check: D9 = 1101 1001 = 128 + 64 + 16 + 8 + 1 = 217 ✓',
+            ],
+            answer: 'D9',
+          },
+          {
+            type: 'worked-example',
+            question: 'Convert the binary number 01101110 to hexadecimal.',
+            steps: [
+              'Split into nibbles from the right: 0110 and 1110.',
+              '0110 = 6.',
+              '1110 = 14 = E.',
+              'Join them.',
+            ],
+            answer: '6E',
+          },
+          {
+            type: 'callout', variant: 'exam', title: 'Fewer than 8 bits',
+            text: 'The spec says you must cope with binary numbers of 1 to 8 bits. 11010 is the same number as 00011010 — pad the LEFT with zeros to make it 8 bits. Padding on the right changes the value, because every bit slides up a place.',
+          },
+        ],
+      },
+      {
         id: 'arithmetic',
         title: 'Binary addition, overflow and shifts',
         points: ['1.2.4b', '1.2.4c'],
@@ -447,6 +508,38 @@ export default [
             ],
           },
           {
+            type: 'worked-example',
+            question: 'Add 11001000 and 01100100. State what has gone wrong.',
+            steps: [
+              'In denary this is 200 + 100 = 300.',
+              'Adding column by column gives a carry out of the leftmost column, so the answer needs 9 bits.',
+              'Only 8 bits are available, so the 9th bit is lost and 00101100 is stored.',
+              '00101100 = 44. The correct answer, 300, does not fit in 8 bits (maximum 255).',
+            ],
+            answer: 'Overflow. The result requires more bits than are available, so the stored answer is 00101100 (44), which is wrong.',
+          },
+          {
+            type: 'worked-example',
+            question: 'Shift 00110101 (53) left by 2 places, then shift 10010110 left by 1 place.',
+            steps: [
+              'Left by 2: every bit moves two places left and zeros fill in on the right. 00110101 becomes 11010100.',
+              '11010100 = 212, which is 53 × 4 ✓',
+              'Second one: 10010110 left by 1 gives 00101100. The leading 1 fell off the end.',
+              'So the answer is NOT 150 × 2 = 300. A bit has been lost, and the number is wrong.',
+            ],
+            answer: '11010100, and then 00101100 (the leading 1 is lost)',
+          },
+          {
+            type: 'worked-example',
+            question: 'Shift 00110101 (53) right by 2 places.',
+            steps: [
+              'Every bit moves two places right, with zeros filling in on the left.',
+              '00110101 becomes 00001101.',
+              '00001101 = 13. A true division gives 53 ÷ 4 = 13.25, so the .25 has been lost.',
+            ],
+            answer: '00001101 (13)',
+          },
+          {
             type: 'callout', variant: 'exam', title: 'The precision point',
             text: 'A right shift question worth 2 marks almost always wants the second mark for noticing that bits shifted off the end are lost, so the answer can be less accurate than a true division.',
           },
@@ -473,6 +566,24 @@ export default [
             text: 'n bits can represent 2ⁿ different characters. So 7 bits gives 128, and 8 bits gives 256. Expect to be asked this directly.',
           },
           { type: 'prose', text: 'One useful fact: in ASCII the letters are in order, so if "A" is 65 then "B" is 66. The lower-case letters start at 97, which is exactly 32 more than the upper-case ones.' },
+          {
+            type: 'callout', variant: 'exam', title: 'In the exam, ASCII is 8 bits',
+            text: 'The spec says binary representation of ASCII in the exam will use 8 bits. So if a question asks for the size of an ASCII text file, use 8 bits per character. You do not need to memorise any character codes.',
+          },
+          {
+            type: 'worked-example',
+            question: 'The character code for "D" is 01000100. Give the character code for "G".',
+            steps: [
+              'Character sets are in order, so G is 3 letters after D (D, E, F, G).',
+              '01000100 is 68 in denary. 68 + 3 = 71.',
+              '71 = 64 + 4 + 2 + 1 = 01000111.',
+            ],
+            answer: '01000111',
+          },
+          {
+            type: 'callout', variant: 'exam', title: 'Differences between character sets',
+            text: 'Compare ASCII and Unicode on the same three points every time: how many bits per character, how many characters that allows, and what it does to file size. Unicode needs more bits per character so it can represent far more characters (every language and emoji), but a text file takes up more space.',
+          },
         ],
       },
       {
@@ -492,6 +603,31 @@ export default [
           {
             type: 'callout', variant: 'exam', title: 'Image file size',
             text: 'File size in bits = width × height × colour depth. Then ÷ 8 for bytes, ÷ 1000 for kB, ÷ 1000 again for MB. Write down every division — the method marks are there even if the arithmetic slips.',
+          },
+          {
+            type: 'table',
+            headers: ['Colour depth', 'Colours possible', 'Why'],
+            rows: [
+              ['1 bit', '2', '2¹ — black and white'],
+              ['2 bits', '4', '2²'],
+              ['4 bits', '16', '2⁴'],
+              ['8 bits', '256', '2⁸'],
+              ['24 bits', '16,777,216', '2²⁴ — "true colour"'],
+            ],
+          },
+          {
+            type: 'table',
+            headers: ['Change', 'Effect on quality', 'Effect on file size'],
+            rows: [
+              ['Increase colour depth', 'More colours, smoother shading, more realistic', 'Larger'],
+              ['Decrease colour depth', 'Fewer colours, banding, looks flat', 'Smaller'],
+              ['Increase resolution', 'More pixels, sharper, more detail', 'Larger'],
+              ['Decrease resolution', 'Fewer pixels, blocky and pixelated', 'Smaller'],
+            ],
+          },
+          {
+            type: 'callout', variant: 'exam', title: 'Metadata',
+            text: 'Metadata is data about the image, stored in the file with it: the height, the width, the colour depth and so on. Without it the computer would have a long string of bits and no idea how to lay them out as a picture.',
           },
           {
             type: 'worked-example',
@@ -527,7 +663,21 @@ export default [
           },
           {
             type: 'callout', variant: 'warning', title: 'Watch the units in the question',
-            text: 'Minutes must be converted to seconds. Stereo doubles the size. And check whether the question says 1 kB = 1000 bytes or 1024 — it will tell you, and the answer changes.',
+            text: 'Minutes must be converted to seconds. OCR’s formula is sample rate × duration × bit depth, with no channels in it, so only double the answer if a question says stereo. And check whether the question says 1 kB = 1000 bytes or 1024 — the spec says either is acceptable, so show which you used.',
+          },
+          {
+            type: 'table',
+            headers: ['Change', 'Effect on quality', 'Effect on file size'],
+            rows: [
+              ['Higher sample rate', 'Closer match to the original wave, more accurate', 'Larger'],
+              ['Lower sample rate', 'Less accurate, sounds rougher', 'Smaller'],
+              ['Higher bit depth', 'Each sample measured more precisely', 'Larger'],
+              ['Longer duration', 'Quality unchanged', 'Larger'],
+            ],
+          },
+          {
+            type: 'callout', variant: 'tip', title: 'Why digital sound is stored in binary',
+            text: 'Analogue sound is a smooth, continuous wave. A computer can only store binary, so it takes measurements of the wave at regular intervals (samples) and stores each measurement as a binary number. Sample rate is measured in hertz (Hz), the number of samples per second.',
           },
         ],
       },
@@ -536,6 +686,9 @@ export default [
       { term: 'Binary', definition: 'A base-2 number system using only 0 and 1, matching the two states a circuit can be in.' },
       { term: 'Hexadecimal', definition: 'A base-16 number system using 0–9 then A–F, used as a shorthand for binary.' },
       { term: 'Overflow', definition: 'When the result of a calculation needs more bits than are available, so the answer stored is incorrect.', examWording: 'the result requires more bits than are available, so the carry from the most significant bit is lost' },
+      { term: 'Most significant bit (MSB)', definition: 'The leftmost bit of a binary number, which has the largest place value.' },
+      { term: 'Least significant bit (LSB)', definition: 'The rightmost bit of a binary number, which has the smallest place value (1).' },
+      { term: 'Pixel', definition: 'One tiny square of an image. Each pixel has a specific colour, stored as a binary code.' },
       { term: 'Binary shift', definition: 'Moving all the bits left or right, which multiplies or divides the number by a power of 2.' },
       { term: 'Character set', definition: 'An agreed list of characters, each with a unique binary code.', examWording: 'a defined list of characters recognised by the computer hardware and software' },
       { term: 'Colour depth', definition: 'The number of bits used to store the colour of each pixel.' },
@@ -1028,8 +1181,142 @@ export default [
           },
         ],
       },
+      {
+        id: 'arithmetic-operators',
+        title: 'Arithmetic operators',
+        points: ['2.2.1e'],
+        blocks: [
+          { type: 'prose', text: 'OCR writes the operators one way in the exam and Python writes three of them differently. Learn both columns.' },
+          {
+            type: 'table',
+            headers: ['Operator', 'OCR exam', 'Python', 'Example', 'Result'],
+            rows: [
+              ['Addition', '+', '+', '7 + 2', '9'],
+              ['Subtraction', '-', '-', '7 - 2', '5'],
+              ['Multiplication', '*', '*', '7 * 2', '14'],
+              ['Division', '/', '/', '7 / 2', '3.5'],
+              ['Modulo (remainder)', 'MOD', '%', '7 MOD 2', '1'],
+              ['Quotient (whole-number division)', 'DIV', '//', '7 DIV 2', '3'],
+              ['Exponentiation (to the power of)', '^', '**', '2 ^ 3', '8'],
+            ],
+          },
+          {
+            type: 'callout', variant: 'warning', title: 'Python trap',
+            text: 'In Python ^ does NOT mean "to the power of". It is a different operation entirely. Python uses ** for powers. In the written paper, use the OCR version (^), and in code you type, use **.',
+          },
+          {
+            type: 'worked-example',
+            question: 'State the value of 17 MOD 5 and 17 DIV 5.',
+            steps: [
+              '5 goes into 17 three times (3 × 5 = 15). That is the DIV answer: 3.',
+              '17 - 15 leaves 2. That is the MOD answer: 2.',
+              'Together they rebuild the number: 3 × 5 + 2 = 17 ✓',
+            ],
+            answer: '17 MOD 5 = 2, and 17 DIV 5 = 3',
+          },
+          {
+            type: 'callout', variant: 'tip', title: 'What MOD is for',
+            text: 'Checking whether a number is even: n MOD 2 gives 0 for even and 1 for odd. Checking whether one number divides exactly into another: the MOD is 0. Turning a number of minutes into hours and minutes: minutes DIV 60 gives the hours, minutes MOD 60 gives what is left over.',
+          },
+          {
+            type: 'callout', variant: 'exam', title: 'Brackets and order',
+            text: 'Operators follow the usual maths order: brackets, powers, then multiplication/division/MOD/DIV, then addition/subtraction. So 2 + 3 * 4 is 14, not 20.',
+          },
+        ],
+      },
+      {
+        id: 'comparison-boolean',
+        title: 'Comparison and Boolean operators',
+        points: ['2.2.1f', '2.2.1g'],
+        blocks: [
+          {
+            type: 'table',
+            headers: ['Symbol', 'Meaning', 'Example', 'Result'],
+            rows: [
+              ['==', 'Equal to', '5 == 5', 'True'],
+              ['!=', 'Not equal to', '5 != 5', 'False'],
+              ['<', 'Less than', '3 < 5', 'True'],
+              ['<=', 'Less than or equal to', '5 <= 5', 'True'],
+              ['>', 'Greater than', '3 > 5', 'False'],
+              ['>=', 'Greater than or equal to', '3 >= 5', 'False'],
+            ],
+          },
+          {
+            type: 'callout', variant: 'warning', title: 'One equals sign or two?',
+            text: '= is assignment: it puts a value into a variable. == is a comparison: it asks "are these equal?" and gives back True or False. Writing if x = 5 is a syntax error.',
+          },
+          { type: 'prose', text: 'Comparisons give a Boolean answer (True or False). Boolean operators combine those answers.' },
+          {
+            type: 'table',
+            headers: ['Operator', 'Gives True when', 'Example', 'Result'],
+            rows: [
+              ['AND', 'BOTH conditions are True', 'age >= 13 AND age < 18 (age = 15)', 'True'],
+              ['OR', 'AT LEAST ONE condition is True', 'day == "Sat" OR day == "Sun" (day = "Mon")', 'False'],
+              ['NOT', 'The condition is False (it flips it)', 'NOT (5 > 3)', 'False'],
+            ],
+          },
+          {
+            type: 'callout', variant: 'exam', title: 'Range checks',
+            text: 'To test a number is between 1 and 100 you need AND: x >= 1 AND x <= 100. To test it is OUTSIDE the range you need OR: x < 1 OR x > 100. Mixing these up is the most common error in condition questions.',
+          },
+        ],
+      },
+      {
+        id: 'constructs',
+        title: 'Sequence, selection and iteration',
+        points: ['2.2.1b', '2.2.1c', '2.2.1d'],
+        blocks: [
+          { type: 'prose', text: 'Every program you will ever write is built from just three constructs. Exam questions ask you to name them, recognise them in code, and trace them.' },
+          {
+            type: 'table',
+            headers: ['Construct', 'What it does', 'Looks like'],
+            rows: [
+              ['Sequence', 'Instructions run one after another, in order, top to bottom', 'Every ordinary program'],
+              ['Selection', 'The program chooses which path to take, based on a condition', 'if / elif / else, switch-case'],
+              ['Iteration', 'A block of code is repeated', 'for, while, do-until'],
+            ],
+          },
+          {
+            type: 'code', language: 'python', caption: 'Selection: only one branch runs',
+            code: 'score = 62\nif score >= 70:\n    grade = "A"\nelif score >= 55:\n    grade = "B"\nelse:\n    grade = "C"\nprint(grade)       # B',
+          },
+          { type: 'prose', text: 'Trace it: 62 >= 70 is False, so skip. 62 >= 55 is True, so grade becomes "B", and the else is skipped. The conditions are checked in order, and the first True one wins.' },
+          {
+            type: 'table',
+            headers: ['Type of loop', 'Keyword', 'Repeats', 'Use when'],
+            rows: [
+              ['Count-controlled', 'for', 'A set number of times', 'You know how many repeats in advance'],
+              ['Condition-controlled', 'while', 'While a condition is True (checked BEFORE each pass, so it may never run)', 'You do not know how many repeats, e.g. until a valid input is entered'],
+              ['Condition-controlled', 'do ... until', 'Until a condition becomes True (checked AFTER each pass, so it always runs at least once)', 'The code must run once before the test makes sense'],
+            ],
+          },
+          {
+            type: 'code', language: 'python', caption: 'Count-controlled: range(1, 6) is 1, 2, 3, 4, 5. The end number is NOT included',
+            code: 'total = 0\nfor i in range(1, 5):\n    total = total + i\nprint(total)       # 1 + 2 + 3 + 4 = 10',
+          },
+          {
+            type: 'code', language: 'python', caption: 'Condition-controlled: keeps asking until the answer is valid',
+            code: 'password = input("Password: ")\nwhile password != "secret":\n    password = input("Wrong. Try again: ")\nprint("Welcome")',
+          },
+          {
+            type: 'callout', variant: 'warning', title: 'The re-prompt goes inside the loop',
+            text: 'If the input line is outside the while loop, an invalid entry is never replaced, and the loop runs forever. That is a logic error (an infinite loop), not a syntax error.',
+          },
+          {
+            type: 'callout', variant: 'exam', title: 'Python has no do-until',
+            text: 'OCR’s exam language does have do ... until, so you may be asked about it on paper. Python does not, which is why in practice you use while. Know the one difference: do-until always runs the code at least once.',
+          },
+        ],
+      },
     ],
     keyTerms: [
+      { term: 'Sequence', definition: 'Instructions carried out one after another in order.' },
+      { term: 'Selection', definition: 'A construct where the program chooses which instructions to run, based on a condition.' },
+      { term: 'Iteration', definition: 'Repeating a block of code. Can be count-controlled or condition-controlled.' },
+      { term: 'Count-controlled loop', definition: 'A loop that repeats a set number of times.' },
+      { term: 'Condition-controlled loop', definition: 'A loop that repeats until or while a condition is met, so the number of repeats is not known in advance.' },
+      { term: 'MOD', definition: 'The remainder after a whole-number division. 17 MOD 5 = 2.' },
+      { term: 'DIV', definition: 'The whole-number part of a division. 17 DIV 5 = 3.' },
       { term: 'Variable', definition: 'A named location in memory whose value can change while the program is running.' },
       { term: 'Constant', definition: 'A named value that cannot change while the program is running.' },
       { term: 'Assignment', definition: 'Giving a variable a value. In code the equals sign means "becomes".' },
@@ -1056,6 +1343,278 @@ export default [
       { id: 'cs-r-0032', title: 'PMT: 2.2 Programming fundamentals — summary notes', description: 'Condensed notes covering the whole of 2.2.', url: 'https://pmt.physicsandmathstutor.com/download/Computer-Science/GCSE/Notes/OCR/2-Computational-thinking-algorithms-and-programming/Summary-Notes/2.2%20Programming%20fundamentals.pdf', provider: 'Physics & Maths Tutor', kind: 'revision-guide', verified: false, free: true },
       { id: 'cs-r-0033', title: 'PMT: 2.2 Programming fundamentals — flashcards', description: 'Self-testing flashcards covering the whole of 2.2.', url: 'https://www.physicsandmathstutor.com/computer-science-revision/gcse-ocr/computational-thinking-algorithms-and-programming/programming-fundamentals-flashcards', provider: 'Physics & Maths Tutor', kind: 'quizlet', verified: false, free: true },
       { id: 'cs-r-0034', title: 'Isaac Computer Science', description: 'Self-marking programming questions that tell you instantly whether you are right.', url: 'https://isaaccomputerscience.org', provider: 'Isaac Computer Science', kind: 'practice', verified: true, free: true },
+    ],
+  },
+  // =========================================================================
+  {
+    topicCode: '1.2.3',
+    title: 'Units',
+    summary:
+      'How big is data, and how do you work it out? This topic is the units (bit to petabyte), why everything has to be binary, and the three file-size formulas. The calculations are formulaic, so they are some of the safest marks on Paper 1 if you show every step.',
+    estimatedMinutes: 30,
+    sections: [
+      {
+        id: 'units-table',
+        title: 'The units of data storage',
+        points: ['1.2.3a'],
+        blocks: [
+          {
+            type: 'table',
+            headers: ['Unit', 'Size', 'Symbol'],
+            rows: [
+              ['Bit', 'A single 1 or 0', 'b'],
+              ['Nibble', '4 bits', ''],
+              ['Byte', '8 bits', 'B'],
+              ['Kilobyte', '1,000 bytes (or 1 KB)', 'KB'],
+              ['Megabyte', '1,000 KB', 'MB'],
+              ['Gigabyte', '1,000 MB', 'GB'],
+              ['Terabyte', '1,000 GB', 'TB'],
+              ['Petabyte', '1,000 TB', 'PB'],
+            ],
+          },
+          {
+            type: 'callout', variant: 'tip', title: 'Remember the order',
+            text: 'Bit, Nibble, Byte, Kilo, Mega, Giga, Tera, Peta. Each one is 1,000 times the one before it, apart from the first three. A silly sentence helps: "Big Nasty Bears Kill Men Gladly, Then Pounce."',
+          },
+          {
+            type: 'callout', variant: 'exam', title: '1,000 or 1,024?',
+            text: 'The spec says using 1,024 for conversions and calculations is acceptable. Use 1,000 unless the question says otherwise, and write down which one you used so the marks are safe either way.',
+          },
+          {
+            type: 'list',
+            items: [
+              'Going from a SMALLER unit to a BIGGER one: divide (bytes to kB: ÷ 1,000).',
+              'Going from a BIGGER unit to a SMALLER one: multiply (MB to kB: × 1,000).',
+              'Bits to bytes: ÷ 8. Bytes to bits: × 8.',
+            ],
+          },
+          {
+            type: 'worked-example',
+            question: 'Convert 4.5 GB to MB, and 36,000 bits to bytes.',
+            steps: [
+              'GB to MB is going to a smaller unit, so multiply: 4.5 × 1,000 = 4,500.',
+              'Bits to bytes: 36,000 ÷ 8 = 4,500.',
+            ],
+            answer: '4,500 MB, and 4,500 bytes',
+          },
+        ],
+      },
+      {
+        id: 'why-binary',
+        title: 'Why data must be binary',
+        points: ['1.2.3b'],
+        blocks: [
+          { type: 'prose', text: 'A computer is built from billions of tiny switches (transistors) which are either on or off. Binary has two values, 1 and 0, so it matches the hardware exactly. Text, images, sound and instructions all have to be converted into binary before the computer can process or store them.' },
+          {
+            type: 'callout', variant: 'exam', title: 'The mark-scheme sentence',
+            text: 'Computers are made of electronic circuits/switches that are either on or off, so they can only process data that is in binary (1s and 0s). Anything else (text, images, sound) has to be converted into binary first.',
+          },
+          { type: 'prose', text: 'Storage devices have a fixed capacity. A 64 GB memory card cannot hold 65 GB, so to know whether a set of files fits you have to calculate how much space they need.' },
+        ],
+      },
+      {
+        id: 'file-size-calcs',
+        title: 'File size calculations',
+        points: ['1.2.3c'],
+        blocks: [
+          {
+            type: 'table',
+            headers: ['File', 'Formula (answer is in bits)'],
+            rows: [
+              ['Text', 'bits per character × number of characters'],
+              ['Image', 'colour depth × image height (px) × image width (px)'],
+              ['Sound', 'sample rate × duration (s) × bit depth'],
+            ],
+          },
+          {
+            type: 'callout', variant: 'warning', title: 'The answer comes out in BITS',
+            text: 'Every formula gives bits. If the question asks for bytes, kB or MB you MUST divide by 8 first and then by 1,000 for each step up. Forgetting the ÷ 8 is the single commonest lost mark in this topic.',
+          },
+          {
+            type: 'worked-example',
+            question: 'A text file holds 2,500 characters in 8-bit ASCII. Calculate its size in kB.',
+            steps: [
+              '8 × 2,500 = 20,000 bits',
+              '20,000 ÷ 8 = 2,500 bytes',
+              '2,500 ÷ 1,000 = 2.5 kB',
+            ],
+            answer: '2.5 kB',
+          },
+          {
+            type: 'worked-example',
+            question: 'An image is 1,200 pixels wide and 800 pixels high with a colour depth of 24 bits. Calculate its size in MB.',
+            steps: [
+              '1,200 × 800 = 960,000 pixels',
+              '960,000 × 24 = 23,040,000 bits',
+              '23,040,000 ÷ 8 = 2,880,000 bytes',
+              '2,880,000 ÷ 1,000,000 = 2.88 MB',
+            ],
+            answer: '2.88 MB',
+          },
+          {
+            type: 'worked-example',
+            question: 'A sound file is 10 seconds long, with a sample rate of 44,100 Hz and a bit depth of 16. Calculate its size in kB.',
+            steps: [
+              '44,100 × 10 = 441,000 samples',
+              '441,000 × 16 = 7,056,000 bits',
+              '7,056,000 ÷ 8 = 882,000 bytes',
+              '882,000 ÷ 1,000 = 882 kB',
+            ],
+            answer: '882 kB',
+          },
+          {
+            type: 'worked-example',
+            question: 'A 16 GB memory card is used to store images of 2.88 MB each. How many whole images fit?',
+            steps: [
+              'Convert the card to MB: 16 × 1,000 = 16,000 MB',
+              '16,000 ÷ 2.88 = 5,555.5…',
+              'Only whole images fit, so round DOWN.',
+            ],
+            answer: '5,555 images',
+          },
+          {
+            type: 'callout', variant: 'tip', title: 'Metadata allowance',
+            text: 'The spec says an allowance for metadata may be included. If a question gives you a number of extra bytes for metadata, add them on at the end, once the answer is in bytes.',
+          },
+        ],
+      },
+    ],
+    keyTerms: [
+      { term: 'Bit', definition: 'The smallest unit of data: a single 1 or 0.' },
+      { term: 'Nibble', definition: 'Four bits.' },
+      { term: 'Byte', definition: 'Eight bits.' },
+      { term: 'Capacity', definition: 'The maximum amount of data a storage device can hold.' },
+      { term: 'Colour depth', definition: 'The number of bits used to store the colour of each pixel.' },
+      { term: 'Sample rate', definition: 'The number of samples taken per second, measured in hertz (Hz).' },
+      { term: 'Bit depth', definition: 'The number of bits available to store each sample of sound.' },
+    ],
+    examTips: [
+      'Write the formula first, then put numbers in. Method marks are given for the formula and for each stage.',
+      'Set out every calculation as a column of lines, one operation per line, ending with the unit.',
+      'After you get an answer in bits, circle the word that tells you which unit the question wants and divide until you get there.',
+      'Check your size sanity: a 3-minute song of a few MB is sensible, a 3-minute song of 3 TB is a slip.',
+    ],
+    commonMistakes: [
+      'Forgetting to divide by 8 to go from bits to bytes.',
+      'Dividing by 8 when going from bytes to bits. It is multiply by 8.',
+      'Forgetting to convert minutes to seconds in sound calculations.',
+      'Rounding UP when asked how many whole files fit. You cannot store part of a file.',
+      'Mixing 1,000 and 1,024 within the same calculation.',
+    ],
+    resources: [
+      csnewbs('cs-r-0040', 'CSNewbs: Data representation', 'Units, file size calculations and worked examples, from the CSNewbs OCR course.'),
+      { id: 'cs-r-0041', title: 'Isaac Computer Science', description: 'Self-marking questions on data units and file size.', url: 'https://isaaccomputerscience.org', provider: 'Isaac Computer Science', kind: 'practice', verified: true, free: true },
+    ],
+  },
+
+  // =========================================================================
+  {
+    topicCode: '2.2.2',
+    title: 'Data types',
+    summary:
+      'Every value in a program has a type, and the type decides what you can do with it. This topic is the five types, choosing the right one for a scenario, and casting, which is how you change a value from one type to another. Casting questions are very predictable, and almost always involve input() returning a string.',
+    estimatedMinutes: 25,
+    sections: [
+      {
+        id: 'the-types',
+        title: 'The five data types',
+        points: ['2.2.2a'],
+        blocks: [
+          {
+            type: 'table',
+            headers: ['Data type', 'Python', 'What it stores', 'Example'],
+            rows: [
+              ['Integer', 'int', 'A whole number', '42, -7, 0'],
+              ['Real', 'float', 'A number with a decimal part', '3.14, -0.5, 2.0'],
+              ['Boolean', 'bool', 'True or False and nothing else', 'True'],
+              ['Character', 'str (length 1)', 'A single letter, digit or symbol', '"A"'],
+              ['String', 'str', 'A sequence of characters (text)', '"Harry"'],
+            ],
+          },
+          {
+            type: 'callout', variant: 'exam', title: '"Real" is the OCR word',
+            text: 'OCR calls decimal numbers "real". Python calls them float. In the written paper write "real", and say "integer" rather than "int".',
+          },
+          { type: 'prose', text: 'Choosing a type for a given scenario is a regular 1-mark-each question. Ask two things: is it a number I will do sums with, and does it have a decimal part?' },
+          {
+            type: 'table',
+            headers: ['Data', 'Best type', 'Why'],
+            rows: [
+              ['A person’s age in years', 'Integer', 'A whole number, and you may do sums with it'],
+              ['The price of an item, £4.99', 'Real', 'Has a decimal part'],
+              ['Whether a user is logged in', 'Boolean', 'Only two possible values'],
+              ['A student’s grade letter', 'Character', 'A single letter'],
+              ['A person’s name', 'String', 'Text of any length'],
+              ['A phone number, 07700 900123', 'String', 'You never do sums with it, and a leading 0 would be lost in an integer'],
+              ['A postcode', 'String', 'Mixes letters and digits'],
+            ],
+          },
+          {
+            type: 'callout', variant: 'warning', title: 'The phone number trap',
+            text: 'A phone number looks like a number but is a string. The test is: would you ever add two of them together? No, and an integer would drop the leading zero. Always give that reason.',
+          },
+        ],
+      },
+      {
+        id: 'casting',
+        title: 'Casting',
+        points: ['2.2.2b'],
+        blocks: [
+          { type: 'prose', text: 'Casting converts a value from one data type to another. It is temporary: the cast gives you a new value of the new type, while the original variable stays as it was unless you assign the result back.' },
+          {
+            type: 'table',
+            headers: ['Cast', 'Does', 'Example', 'Result'],
+            rows: [
+              ['int()', 'Makes a whole number. From a real it chops off the decimal part, it does not round', 'int(3.9)', '3'],
+              ['int()', 'From a string of digits', 'int("42")', '42'],
+              ['float()', 'Makes a real number', 'float(4)', '4.0'],
+              ['str()', 'Makes a string', 'str(15)', '"15"'],
+              ['bool()', 'Makes a Boolean', 'bool(1)', 'True'],
+            ],
+          },
+          {
+            type: 'callout', variant: 'warning', title: 'input() always returns a string',
+            text: 'Whatever the user types, even 25, comes back as the string "25". You cannot do arithmetic on it until you cast it. This is the reason casting exists in nearly every beginner program.',
+          },
+          {
+            type: 'code', language: 'python', caption: 'The crash, and the fix',
+            code: 'age = input("Age: ")\nnextYear = age + 1          # TypeError: you cannot add a string and an integer\n\nage = int(input("Age: "))   # cast the input straight away\nnextYear = age + 1          # works',
+          },
+          {
+            type: 'code', language: 'python', caption: 'Trace these. Check what is a string and what is a number',
+            code: 'print("7" + "3")             # 73   two strings are joined\nprint(int("7") + int("3"))   # 10   two integers are added\nprint(str(7) + str(3))       # 73   cast to strings, so they join\nprint(int(9.99))             # 9    chopped, not rounded\nprint(float(4))              # 4.0',
+          },
+          {
+            type: 'callout', variant: 'exam', title: 'Where casting is useful',
+            text: 'Two answers that earn the mark. 1: to do arithmetic on a number the user typed in, because input() gives a string. 2: to join a number onto text for output, e.g. "You are " + str(age) + " years old", because you cannot join a string to an integer directly.',
+          },
+        ],
+      },
+    ],
+    keyTerms: [
+      { term: 'Integer', definition: 'A data type for whole numbers.' },
+      { term: 'Real', definition: 'A data type for numbers with a decimal part (float in Python).' },
+      { term: 'Boolean', definition: 'A data type with only two values: True or False.' },
+      { term: 'Character', definition: 'A data type for a single letter, digit or symbol.' },
+      { term: 'String', definition: 'A data type for a sequence of characters, i.e. text.' },
+      { term: 'Casting', definition: 'Converting a value from one data type to another.', examWording: 'changing the data type of a value, e.g. a string to an integer' },
+    ],
+    examTips: [
+      'For "choose a data type" questions give the type AND a short reason. Where the reason is "it has a decimal part" or "it is text", that is the mark.',
+      'In a trace question, mark every value as number or string before you work out the output.',
+      'If a program crashes on a calculation using input(), the fix is nearly always to cast with int() or float().',
+      'Write "real", not "decimal" or "float", on the written paper.',
+    ],
+    commonMistakes: [
+      'Choosing integer for a phone number.',
+      'Saying int(3.9) is 4. It is 3, the decimal part is removed.',
+      'Calling a single letter a string. In OCR terms it is a character, though a one-character string is accepted in Python.',
+      'Forgetting to cast the result of input() before doing a sum with it.',
+      'Casting without assigning the result back. int(age) on its own line changes nothing.',
+    ],
+    resources: [
+      csnewbs('cs-r-0042', 'CSNewbs: Programming basics', 'Data types, casting and input, with Python examples.'),
+      { id: 'cs-r-0043', title: 'Isaac Computer Science', description: 'Self-marking questions on data types.', url: 'https://isaaccomputerscience.org', provider: 'Isaac Computer Science', kind: 'practice', verified: true, free: true },
     ],
   },
 ]

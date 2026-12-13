@@ -702,6 +702,22 @@ export default {
               difficulty: 2,
               keywords: ['iteration', 'for', 'while', 'do until', 'loop'],
             },
+            {
+              statement: 'The common arithmetic operators: +, -, *, /, MOD, DIV and ^',
+              detail: ['MOD gives the remainder, DIV the whole-number quotient, ^ is "to the power of". In Python: % and // and **'],
+              difficulty: 2,
+              keywords: ['arithmetic', 'operator', 'MOD', 'DIV', 'modulo', 'quotient', 'exponent'],
+            },
+            {
+              statement: 'The common comparison operators: ==, !=, <, <=, > and >=',
+              difficulty: 1,
+              keywords: ['comparison', 'equal to', 'not equal', 'less than', 'greater than'],
+            },
+            {
+              statement: 'The common Boolean operators AND, OR and NOT',
+              difficulty: 2,
+              keywords: ['Boolean', 'AND', 'OR', 'NOT', 'condition'],
+            },
           ],
         },
         {
